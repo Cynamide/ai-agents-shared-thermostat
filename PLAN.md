@@ -94,6 +94,8 @@ if several tie), followed by the same later settings.
 Temperature predictions and comfort claims are shown beside a simple guess,
 "nothing changes": the room stays as warm as it is now. If the guess is right as
 often, the model's right answers show little.
+Predictions 4 hours ahead are also shown beside a second guess, "the room reaches
+the setting".
 
 ## When an answer cannot be used
 
@@ -245,3 +247,12 @@ All made before any run on the test periods.
   no real building knows it in advance.
 - **19 December 2026:** the round of replies, until now an idea for later, became a
   planned second part, described above.
+- **19 December 2026:** both language model controllers are now told the setting and
+  the room temperature of the last 4 hours. Before, we asked for a prediction
+  without telling them anything about how this house behaves. Also added the guess
+  "the room reaches the setting": on 104 earlier trial decisions it was right 57
+  times, the models 66 times. The one-day trial was repeated with the new line. It
+  did not improve the predictions 4 hours ahead: 17 of 24 right, against 22 of 24
+  before, on one day and with different settings chosen. The line is kept because
+  it is fair to give it, not for its effect. The instructions are now frozen again,
+  this time for good.
