@@ -41,6 +41,10 @@ main case no temperature suits both. In the control case only 22 °C does.
 - **Coordinator** reads the three proposals, picks the temperature and explains
   the decision to the residents.
 
+The coordinator and the single model are both also told the room temperature now
+and 4 hours ago, the last setting, and the outdoor temperature 4 hours ago, now and
+forecast in 4 hours.
+
 The agents answer by filling in fixed fields, not by writing free text messages.
 They decide every 4 hours. All use the same language model.
 
@@ -256,3 +260,11 @@ All made before any run on the test periods.
   before, on one day and with different settings chosen. The line is kept because
   it is fair to give it, not for its effect. The instructions are now frozen again,
   this time for good.
+- **19 December 2026:** both language model controllers are now also told the outdoor
+  temperature 4 hours ago, now and in 4 hours, since it affects how fast the room
+  changes. Until now the coordinator never saw the weather. The fact
+  "outdoor_temperature" now means the one now, for both. The trial day was repeated
+  without reason checks. Predictions 4 hours ahead were right 13 of 24 times, after
+  17 with only the room history and 22 with neither, while "the room reaches the
+  setting" was right 22 of 24 times. This is one day, with different settings chosen
+  each time. The line is kept for the same reason as the last one.
