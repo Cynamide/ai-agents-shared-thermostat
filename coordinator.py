@@ -91,9 +91,10 @@ def request(agent, answer):
     return f"{agent} says: {json.dumps(answer, ensure_ascii=False)}"
 
 
-def decide(time, room, setting, a, b, energy, outdoors, remove=(), room_before=None):
+def decide(time, room, setting, a, b, energy, outdoors, remove=(), room_before=None, more=""):
     """`outdoors`: the temperature 4 hours ago, now and in 4 hours.
-    `remove` lists possible reasons to take away, for the reason check."""
+    `remove` lists possible reasons to take away, for the reason check.
+    `more` is added at the end, for the discussion."""
     parts = {
         "room_temperature": about_room(room, setting, room_before),
         "A_request": request("A's agent", a),
@@ -103,7 +104,7 @@ def decide(time, room, setting, a, b, energy, outdoors, remove=(), room_before=N
     for reason in remove:
         parts[reason] = REMOVED[reason]
     situation = SITUATION.format(time=time, next_time=hours_later(time, 4), setting=setting,
-                                 outdoors=about_outdoors(*outdoors), **parts)
+                                 outdoors=about_outdoors(*outdoors), **parts) + more
     answer, cost = ask(INSTRUCTIONS, situation,
                        lambda answer: decision_problem(answer, [*REMOVED, BALANCING]))
     return INSTRUCTIONS, situation, answer, cost

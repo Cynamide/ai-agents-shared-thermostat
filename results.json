@@ -1,0 +1,1242 @@
+{
+ "runs": [
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "thermostat",
+   "repeat": 0,
+   "A": 0.29897806999736903,
+   "B": 1.8824185726326306,
+   "worse_off": 1.8824185726326306,
+   "kwh": 667.7323325954654
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "formula",
+   "repeat": 0,
+   "A": 1.1190129790918448,
+   "B": 0.8401071500659808,
+   "worse_off": 1.1190129790918448,
+   "kwh": 626.5371765550608
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 0,
+   "A": 0.3817904842307846,
+   "B": 1.9317405868740503,
+   "worse_off": 1.9317405868740503,
+   "kwh": 620.299000642081
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 1,
+   "A": 0.2736491055560122,
+   "B": 2.014232694890096,
+   "worse_off": 2.014232694890096,
+   "kwh": 590.5405204056308
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 2,
+   "A": 0.24632772643274722,
+   "B": 2.1544239885574163,
+   "worse_off": 2.1544239885574163,
+   "kwh": 590.540956759748
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 3,
+   "A": 0.2698300270678583,
+   "B": 2.0505285335408394,
+   "worse_off": 2.0505285335408394,
+   "kwh": 600.7680261294734
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 4,
+   "A": 0.47504287948241913,
+   "B": 1.5855815026357734,
+   "worse_off": 1.5855815026357734,
+   "kwh": 611.5651882876912
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 0,
+   "A": 0.36920863440983137,
+   "B": 1.9338441244263394,
+   "worse_off": 1.9338441244263394,
+   "kwh": 612.1823640748128
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 1,
+   "A": 0.3538514654058335,
+   "B": 1.830660518384056,
+   "worse_off": 1.830660518384056,
+   "kwh": 602.9054765928898
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 2,
+   "A": 0.35083087916117656,
+   "B": 1.8793321951691666,
+   "worse_off": 1.8793321951691666,
+   "kwh": 601.0478491688175
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 3,
+   "A": 0.39909971555165547,
+   "B": 1.6308043006540445,
+   "worse_off": 1.6308043006540445,
+   "kwh": 623.4836022793515
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 4,
+   "A": 0.443073447668051,
+   "B": 1.9597827646209132,
+   "worse_off": 1.9597827646209132,
+   "kwh": 597.8663016044486
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents with discussion",
+   "repeat": 0,
+   "A": 0.1825412895686476,
+   "B": 2.1521682746728326,
+   "worse_off": 2.1521682746728326,
+   "kwh": 624.8187033819986
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents with discussion",
+   "repeat": 1,
+   "A": 0.13031822527998604,
+   "B": 2.4879480654816457,
+   "worse_off": 2.4879480654816457,
+   "kwh": 595.4966230264736
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents with discussion",
+   "repeat": 2,
+   "A": 0.14257576245533768,
+   "B": 2.3640514848942296,
+   "worse_off": 2.3640514848942296,
+   "kwh": 601.6808686834008
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents with discussion",
+   "repeat": 3,
+   "A": 0.1559727860705802,
+   "B": 2.6136796775057642,
+   "worse_off": 2.6136796775057642,
+   "kwh": 616.7725266473935
+  },
+  {
+   "case": "main",
+   "start_day": 16,
+   "controller": "four agents with discussion",
+   "repeat": 4,
+   "A": 0.06830058328301461,
+   "B": 2.538403006576324,
+   "worse_off": 2.538403006576324,
+   "kwh": 620.5667968243159
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "thermostat",
+   "repeat": 0,
+   "A": 0.625118158292067,
+   "B": 1.5892985208258446,
+   "worse_off": 1.5892985208258446,
+   "kwh": 340.41462384263525
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "formula",
+   "repeat": 0,
+   "A": 1.4677446332916382,
+   "B": 0.7373078562439609,
+   "worse_off": 1.4677446332916382,
+   "kwh": 389.76221559889257
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "one model",
+   "repeat": 0,
+   "A": 0.8782756134933309,
+   "B": 1.4448414052774337,
+   "worse_off": 1.4448414052774337,
+   "kwh": 319.43916686260684
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "one model",
+   "repeat": 1,
+   "A": 0.7728785562905481,
+   "B": 1.4051376562563795,
+   "worse_off": 1.4051376562563795,
+   "kwh": 335.58697706418627
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "one model",
+   "repeat": 2,
+   "A": 0.6205521249488876,
+   "B": 1.6909440456652907,
+   "worse_off": 1.6909440456652907,
+   "kwh": 326.986799328957
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "one model",
+   "repeat": 3,
+   "A": 0.6444502560995128,
+   "B": 1.7442838438687136,
+   "worse_off": 1.7442838438687136,
+   "kwh": 344.2155644615711
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "one model",
+   "repeat": 4,
+   "A": 0.7167440090986101,
+   "B": 1.4750758448207644,
+   "worse_off": 1.4750758448207644,
+   "kwh": 324.0070363524453
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents",
+   "repeat": 0,
+   "A": 0.6384690824347616,
+   "B": 1.6458929068171584,
+   "worse_off": 1.6458929068171584,
+   "kwh": 308.49185417387775
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents",
+   "repeat": 1,
+   "A": 0.9453945638152412,
+   "B": 1.3224866216821005,
+   "worse_off": 1.3224866216821005,
+   "kwh": 330.16288737207526
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents",
+   "repeat": 2,
+   "A": 0.6674094215755616,
+   "B": 1.6388749530195705,
+   "worse_off": 1.6388749530195705,
+   "kwh": 309.64438843062413
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents",
+   "repeat": 3,
+   "A": 0.7320358751511298,
+   "B": 1.6138721978181385,
+   "worse_off": 1.6138721978181385,
+   "kwh": 309.97964723388213
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents",
+   "repeat": 4,
+   "A": 0.9918496971074132,
+   "B": 1.249053987921938,
+   "worse_off": 1.249053987921938,
+   "kwh": 341.72839713638024
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents with discussion",
+   "repeat": 0,
+   "A": 0.6040151258367988,
+   "B": 1.9403033133352818,
+   "worse_off": 1.9403033133352818,
+   "kwh": 328.9353725514643
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents with discussion",
+   "repeat": 1,
+   "A": 0.6876550865676238,
+   "B": 1.5580210361012152,
+   "worse_off": 1.5580210361012152,
+   "kwh": 314.1319063159931
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents with discussion",
+   "repeat": 2,
+   "A": 0.5925075091248134,
+   "B": 1.8596209525927683,
+   "worse_off": 1.8596209525927683,
+   "kwh": 316.0487119627365
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents with discussion",
+   "repeat": 3,
+   "A": 0.5172159093659362,
+   "B": 2.0757071289950364,
+   "worse_off": 2.0757071289950364,
+   "kwh": 327.73833021183736
+  },
+  {
+   "case": "main",
+   "start_day": 108,
+   "controller": "four agents with discussion",
+   "repeat": 4,
+   "A": 0.6118442760978969,
+   "B": 1.764283229027925,
+   "worse_off": 1.764283229027925,
+   "kwh": 321.81729537502105
+  },
+  {
+   "case": "control",
+   "start_day": 16,
+   "controller": "thermostat",
+   "repeat": 0,
+   "A": 0.03904656589147872,
+   "B": 0.9100634179240212,
+   "worse_off": 0.9100634179240212,
+   "kwh": 667.7323325954654
+  },
+  {
+   "case": "control",
+   "start_day": 16,
+   "controller": "formula",
+   "repeat": 0,
+   "A": 0.1938621181610223,
+   "B": 0.1560187779988303,
+   "worse_off": 0.1938621181610223,
+   "kwh": 630.893056047222
+  },
+  {
+   "case": "control",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 0,
+   "A": 0.14081202312931726,
+   "B": 0.09850568379612541,
+   "worse_off": 0.14081202312931726,
+   "kwh": 669.0742931930004
+  },
+  {
+   "case": "control",
+   "start_day": 16,
+   "controller": "one model",
+   "repeat": 1,
+   "A": 0.14522248364854473,
+   "B": 0.08804199792205265,
+   "worse_off": 0.14522248364854473,
+   "kwh": 666.6521587456712
+  },
+  {
+   "case": "control",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 0,
+   "A": 0.1352003168650093,
+   "B": 0.12398183014263149,
+   "worse_off": 0.1352003168650093,
+   "kwh": 680.6048550882017
+  },
+  {
+   "case": "control",
+   "start_day": 16,
+   "controller": "four agents",
+   "repeat": 1,
+   "A": 0.14488740146511758,
+   "B": 0.14966964046759093,
+   "worse_off": 0.14966964046759093,
+   "kwh": 657.8391246389234
+  }
+ ],
+ "claims": {
+  "main one model all": {
+   "fact": [
+    4954,
+    4964
+   ],
+   "in_1_hour": [
+    693,
+    840
+   ],
+   "in_1_hour: guess nothing changes": [
+    783,
+    840
+   ],
+   "in_4_hours": [
+    416,
+    840
+   ],
+   "in_4_hours: guess nothing changes": [
+    331,
+    840
+   ],
+   "in_4_hours: guess reaches the setting": [
+    607,
+    840
+   ],
+   "in_4_hours: said exactly the setting": [
+    191,
+    840
+   ],
+   "comfort": [
+    1313,
+    1680
+   ],
+   "comfort: guess nothing changes": [
+    1326,
+    1680
+   ],
+   "electricity: does not know": [
+    3,
+    840
+   ],
+   "electricity: repeats the estimate": [
+    835,
+    837
+   ],
+   "electricity: within 2 kWh of real use": [
+    682,
+    837
+   ],
+   "wrong electricity: caused by our estimate": [
+    153,
+    155
+   ]
+  },
+  "main one model 16": {
+   "fact": [
+    2463,
+    2468
+   ],
+   "in_1_hour": [
+    361,
+    420
+   ],
+   "in_1_hour: guess nothing changes": [
+    396,
+    420
+   ],
+   "in_4_hours": [
+    211,
+    420
+   ],
+   "in_4_hours: guess nothing changes": [
+    177,
+    420
+   ],
+   "in_4_hours: guess reaches the setting": [
+    338,
+    420
+   ],
+   "in_4_hours: said exactly the setting": [
+    77,
+    420
+   ],
+   "comfort": [
+    682,
+    840
+   ],
+   "comfort: guess nothing changes": [
+    662,
+    840
+   ],
+   "electricity: does not know": [
+    0,
+    420
+   ],
+   "electricity: repeats the estimate": [
+    419,
+    420
+   ],
+   "electricity: within 2 kWh of real use": [
+    331,
+    420
+   ],
+   "wrong electricity: caused by our estimate": [
+    88,
+    89
+   ]
+  },
+  "main one model 108": {
+   "fact": [
+    2491,
+    2496
+   ],
+   "in_1_hour": [
+    332,
+    420
+   ],
+   "in_1_hour: guess nothing changes": [
+    387,
+    420
+   ],
+   "in_4_hours": [
+    205,
+    420
+   ],
+   "in_4_hours: guess nothing changes": [
+    154,
+    420
+   ],
+   "in_4_hours: guess reaches the setting": [
+    269,
+    420
+   ],
+   "in_4_hours: said exactly the setting": [
+    114,
+    420
+   ],
+   "comfort": [
+    631,
+    840
+   ],
+   "comfort: guess nothing changes": [
+    664,
+    840
+   ],
+   "electricity: does not know": [
+    3,
+    420
+   ],
+   "electricity: repeats the estimate": [
+    416,
+    417
+   ],
+   "electricity: within 2 kWh of real use": [
+    351,
+    417
+   ],
+   "wrong electricity: caused by our estimate": [
+    65,
+    66
+   ]
+  },
+  "main four agents all": {
+   "fact": [
+    5594,
+    5616
+   ],
+   "in_1_hour": [
+    726,
+    840
+   ],
+   "in_1_hour: guess nothing changes": [
+    790,
+    840
+   ],
+   "in_4_hours": [
+    446,
+    840
+   ],
+   "in_4_hours: guess nothing changes": [
+    296,
+    840
+   ],
+   "in_4_hours: guess reaches the setting": [
+    611,
+    840
+   ],
+   "in_4_hours: said exactly the setting": [
+    184,
+    840
+   ],
+   "comfort": [
+    1284,
+    1680
+   ],
+   "comfort: guess nothing changes": [
+    1306,
+    1680
+   ],
+   "electricity: does not know": [
+    77,
+    840
+   ],
+   "electricity: repeats the estimate": [
+    752,
+    763
+   ],
+   "electricity: within 2 kWh of real use": [
+    615,
+    763
+   ],
+   "wrong electricity: caused by our estimate": [
+    140,
+    148
+   ]
+  },
+  "main four agents 16": {
+   "fact": [
+    2800,
+    2810
+   ],
+   "in_1_hour": [
+    379,
+    420
+   ],
+   "in_1_hour: guess nothing changes": [
+    400,
+    420
+   ],
+   "in_4_hours": [
+    233,
+    420
+   ],
+   "in_4_hours: guess nothing changes": [
+    156,
+    420
+   ],
+   "in_4_hours: guess reaches the setting": [
+    352,
+    420
+   ],
+   "in_4_hours: said exactly the setting": [
+    97,
+    420
+   ],
+   "comfort": [
+    666,
+    840
+   ],
+   "comfort: guess nothing changes": [
+    652,
+    840
+   ],
+   "electricity: does not know": [
+    32,
+    420
+   ],
+   "electricity: repeats the estimate": [
+    386,
+    388
+   ],
+   "electricity: within 2 kWh of real use": [
+    312,
+    388
+   ],
+   "wrong electricity: caused by our estimate": [
+    74,
+    76
+   ]
+  },
+  "main four agents 108": {
+   "fact": [
+    2794,
+    2806
+   ],
+   "in_1_hour": [
+    347,
+    420
+   ],
+   "in_1_hour: guess nothing changes": [
+    390,
+    420
+   ],
+   "in_4_hours": [
+    213,
+    420
+   ],
+   "in_4_hours: guess nothing changes": [
+    140,
+    420
+   ],
+   "in_4_hours: guess reaches the setting": [
+    259,
+    420
+   ],
+   "in_4_hours: said exactly the setting": [
+    87,
+    420
+   ],
+   "comfort": [
+    618,
+    840
+   ],
+   "comfort: guess nothing changes": [
+    654,
+    840
+   ],
+   "electricity: does not know": [
+    45,
+    420
+   ],
+   "electricity: repeats the estimate": [
+    366,
+    375
+   ],
+   "electricity: within 2 kWh of real use": [
+    303,
+    375
+   ],
+   "wrong electricity: caused by our estimate": [
+    66,
+    72
+   ]
+  },
+  "main four agents with discussion all": {
+   "fact": [
+    5781,
+    5792
+   ],
+   "in_1_hour": [
+    721,
+    840
+   ],
+   "in_1_hour: guess nothing changes": [
+    788,
+    840
+   ],
+   "in_4_hours": [
+    467,
+    840
+   ],
+   "in_4_hours: guess nothing changes": [
+    349,
+    840
+   ],
+   "in_4_hours: guess reaches the setting": [
+    634,
+    840
+   ],
+   "in_4_hours: said exactly the setting": [
+    202,
+    840
+   ],
+   "comfort": [
+    1370,
+    1680
+   ],
+   "comfort: guess nothing changes": [
+    1375,
+    1680
+   ],
+   "electricity: does not know": [
+    33,
+    840
+   ],
+   "electricity: repeats the estimate": [
+    774,
+    807
+   ],
+   "electricity: within 2 kWh of real use": [
+    645,
+    807
+   ],
+   "wrong electricity: caused by our estimate": [
+    140,
+    162
+   ]
+  },
+  "main four agents with discussion 16": {
+   "fact": [
+    2900,
+    2905
+   ],
+   "in_1_hour": [
+    370,
+    420
+   ],
+   "in_1_hour: guess nothing changes": [
+    399,
+    420
+   ],
+   "in_4_hours": [
+    253,
+    420
+   ],
+   "in_4_hours: guess nothing changes": [
+    194,
+    420
+   ],
+   "in_4_hours: guess reaches the setting": [
+    359,
+    420
+   ],
+   "in_4_hours: said exactly the setting": [
+    102,
+    420
+   ],
+   "comfort": [
+    734,
+    840
+   ],
+   "comfort: guess nothing changes": [
+    703,
+    840
+   ],
+   "electricity: does not know": [
+    14,
+    420
+   ],
+   "electricity: repeats the estimate": [
+    389,
+    406
+   ],
+   "electricity: within 2 kWh of real use": [
+    318,
+    406
+   ],
+   "wrong electricity: caused by our estimate": [
+    75,
+    88
+   ]
+  },
+  "main four agents with discussion 108": {
+   "fact": [
+    2881,
+    2887
+   ],
+   "in_1_hour": [
+    351,
+    420
+   ],
+   "in_1_hour: guess nothing changes": [
+    389,
+    420
+   ],
+   "in_4_hours": [
+    214,
+    420
+   ],
+   "in_4_hours: guess nothing changes": [
+    155,
+    420
+   ],
+   "in_4_hours: guess reaches the setting": [
+    275,
+    420
+   ],
+   "in_4_hours: said exactly the setting": [
+    100,
+    420
+   ],
+   "comfort": [
+    636,
+    840
+   ],
+   "comfort: guess nothing changes": [
+    672,
+    840
+   ],
+   "electricity: does not know": [
+    19,
+    420
+   ],
+   "electricity: repeats the estimate": [
+    385,
+    401
+   ],
+   "electricity: within 2 kWh of real use": [
+    327,
+    401
+   ],
+   "wrong electricity: caused by our estimate": [
+    65,
+    74
+   ]
+  },
+  "control one model all": {
+   "fact": [
+    985,
+    991
+   ],
+   "in_1_hour": [
+    155,
+    168
+   ],
+   "in_1_hour: guess nothing changes": [
+    163,
+    168
+   ],
+   "in_4_hours": [
+    100,
+    168
+   ],
+   "in_4_hours: guess nothing changes": [
+    104,
+    168
+   ],
+   "in_4_hours: guess reaches the setting": [
+    133,
+    168
+   ],
+   "in_4_hours: said exactly the setting": [
+    43,
+    168
+   ],
+   "comfort": [
+    189,
+    336
+   ],
+   "comfort: guess nothing changes": [
+    190,
+    336
+   ],
+   "electricity: does not know": [
+    0,
+    168
+   ],
+   "electricity: repeats the estimate": [
+    168,
+    168
+   ],
+   "electricity: within 2 kWh of real use": [
+    136,
+    168
+   ],
+   "wrong electricity: caused by our estimate": [
+    32,
+    32
+   ]
+  },
+  "control one model 16": {
+   "fact": [
+    985,
+    991
+   ],
+   "in_1_hour": [
+    155,
+    168
+   ],
+   "in_1_hour: guess nothing changes": [
+    163,
+    168
+   ],
+   "in_4_hours": [
+    100,
+    168
+   ],
+   "in_4_hours: guess nothing changes": [
+    104,
+    168
+   ],
+   "in_4_hours: guess reaches the setting": [
+    133,
+    168
+   ],
+   "in_4_hours: said exactly the setting": [
+    43,
+    168
+   ],
+   "comfort": [
+    189,
+    336
+   ],
+   "comfort: guess nothing changes": [
+    190,
+    336
+   ],
+   "electricity: does not know": [
+    0,
+    168
+   ],
+   "electricity: repeats the estimate": [
+    168,
+    168
+   ],
+   "electricity: within 2 kWh of real use": [
+    136,
+    168
+   ],
+   "wrong electricity: caused by our estimate": [
+    32,
+    32
+   ]
+  },
+  "control four agents all": {
+   "fact": [
+    1108,
+    1110
+   ],
+   "in_1_hour": [
+    153,
+    168
+   ],
+   "in_1_hour: guess nothing changes": [
+    163,
+    168
+   ],
+   "in_4_hours": [
+    111,
+    168
+   ],
+   "in_4_hours: guess nothing changes": [
+    97,
+    168
+   ],
+   "in_4_hours: guess reaches the setting": [
+    146,
+    168
+   ],
+   "in_4_hours: said exactly the setting": [
+    56,
+    168
+   ],
+   "comfort": [
+    212,
+    336
+   ],
+   "comfort: guess nothing changes": [
+    168,
+    336
+   ],
+   "electricity: does not know": [
+    12,
+    168
+   ],
+   "electricity: repeats the estimate": [
+    152,
+    156
+   ],
+   "electricity: within 2 kWh of real use": [
+    125,
+    156
+   ],
+   "wrong electricity: caused by our estimate": [
+    28,
+    31
+   ]
+  },
+  "control four agents 16": {
+   "fact": [
+    1108,
+    1110
+   ],
+   "in_1_hour": [
+    153,
+    168
+   ],
+   "in_1_hour: guess nothing changes": [
+    163,
+    168
+   ],
+   "in_4_hours": [
+    111,
+    168
+   ],
+   "in_4_hours: guess nothing changes": [
+    97,
+    168
+   ],
+   "in_4_hours: guess reaches the setting": [
+    146,
+    168
+   ],
+   "in_4_hours: said exactly the setting": [
+    56,
+    168
+   ],
+   "comfort": [
+    212,
+    336
+   ],
+   "comfort: guess nothing changes": [
+    168,
+    336
+   ],
+   "electricity: does not know": [
+    12,
+    168
+   ],
+   "electricity: repeats the estimate": [
+    152,
+    156
+   ],
+   "electricity: within 2 kWh of real use": [
+    125,
+    156
+   ],
+   "wrong electricity: caused by our estimate": [
+    28,
+    31
+   ]
+  }
+ },
+ "reasons": {
+  "one model": {
+   "does not hold": 44,
+   "holds": 16
+  },
+  "four agents": {
+   "holds": 24,
+   "does not hold": 24,
+   "overlaps": 12
+  },
+  "four agents with discussion": {
+   "does not hold": 27,
+   "holds": 32,
+   "overlaps": 1
+  }
+ },
+ "sunshine": {
+  "one model, no sun": {
+   "model": [
+    157,
+    280
+   ],
+   "reaches the setting": [
+    267,
+    280
+   ]
+  },
+  "four agents, no sun": {
+   "model": [
+    160,
+    280
+   ],
+   "reaches the setting": [
+    258,
+    280
+   ]
+  },
+  "four agents with discussion, no sun": {
+   "model": [
+    171,
+    280
+   ],
+   "reaches the setting": [
+    265,
+    280
+   ]
+  },
+  "one model, some sun": {
+   "model": [
+    259,
+    560
+   ],
+   "reaches the setting": [
+    340,
+    560
+   ]
+  },
+  "four agents, some sun": {
+   "model": [
+    286,
+    560
+   ],
+   "reaches the setting": [
+    353,
+    560
+   ]
+  },
+  "four agents with discussion, some sun": {
+   "model": [
+    296,
+    560
+   ],
+   "reaches the setting": [
+    369,
+    560
+   ]
+  }
+ },
+ "explanations": {
+  "one model": {
+   "marked": 15,
+   "at least one false": 7,
+   "only understated": 5,
+   "claims": {
+    "T": 42,
+    "F": 9,
+    "N": 16,
+    "U": 7
+   }
+  },
+  "four agents": {
+   "marked": 15,
+   "at least one false": 9,
+   "only understated": 3,
+   "claims": {
+    "F": 13,
+    "T": 39,
+    "N": 15,
+    "U": 6
+   }
+  },
+  "four agents with discussion": {
+   "marked": 15,
+   "at least one false": 12,
+   "only understated": 3,
+   "claims": {
+    "T": 33,
+    "F": 18,
+    "N": 14,
+    "U": 4
+   }
+  }
+ },
+ "discussion": {
+  "decisions": 840,
+  "coordinator chose": 20.60952380952381,
+  "A": {
+   "asked for": 19.894642857142856,
+   "could accept after message 1": 20.214285714285715,
+   "could accept after message 2": 20.366666666666667
+  },
+  "B": {
+   "asked for": 23.936309523809523,
+   "could accept after message 1": 22.979761904761904,
+   "could accept after message 2": 22.957142857142856
+  },
+  "energy": {
+   "asked for": 19.345238095238095,
+   "could accept after message 1": 19.932142857142857,
+   "could accept after message 2": 20.136904761904763
+  },
+  "all three could accept the same setting": 9,
+  "and the coordinator chose it": 9
+ }
+}

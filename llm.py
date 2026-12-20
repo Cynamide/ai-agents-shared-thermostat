@@ -15,8 +15,8 @@ SPENDING_LOCK = threading.Lock()  # several questions may be asked at once
 AT_ONCE = threading.Semaphore(20)  # DeepInfra refuses calls when there are too many
 TRIES = 6
 # Total allowed so far, including everything already spent. It only covers the next
-# phase (now: the final run) and is raised by hand when a phase is approved.
-LIMIT_USD = 1.50
+# phase (now: the discussion) and is raised by hand when a phase is approved.
+LIMIT_USD = 3.00
 
 
 def read_key():

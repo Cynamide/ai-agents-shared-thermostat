@@ -1,4 +1,4 @@
-"""The four controllers, all called the same way for one decision.
+"""The controllers, all called the same way for one decision.
 
 `now` holds what is known at that moment: time, day, hour, room, setting (until
 now), room_before and outdoor_before (4 hours ago, None at the start), outdoor and price (24 hours ahead) and preferred (per person). Each returns
@@ -7,6 +7,7 @@ the setting, plus everything needed to check the decision later.
 from concurrent.futures import ThreadPoolExecutor
 
 import coordinator
+import discussion
 import energy_agent
 import formula
 import person_agent
@@ -38,19 +39,38 @@ def schedules(now):
     return {n: schedule_text(n, now["day"], now["hour"]) for n in "AB"}
 
 
-def four_agents(now):
+def ask_agents(now):
+    """The three requests, and what they cost."""
     with ThreadPoolExecutor(3) as pool:  # the three agents do not see each other
         people = [pool.submit(person_agent.propose, n, now["preferred"][n], now["time"],
                               now["room"], schedules(now)[n]) for n in "AB"]
         energy = pool.submit(energy_agent.propose, now["time"], now["hour"], now["room"],
                              now["outdoor"], now["price"])
         (a, cost_a), (b, cost_b), (e, cost_e) = (job.result()[2:] for job in [*people, energy])
-    agents = {"A": a, "B": b, "energy": e}
+    return {"A": a, "B": b, "energy": e}, cost_a + cost_b + cost_e
+
+
+def about_requests(agents):
+    return {f"{name}_request": agent["temperature"] for name, agent in agents.items()}
+
+
+def four_agents(now):
+    agents, cost_agents = ask_agents(now)
     answer, cost = ask_coordinator(now, agents)
     return {"setting": answer["temperature"], "answer": answer, "agents": agents,
-            "given": about_now(now) | {"A_request": a["temperature"], "B_request": b["temperature"],
-                                       "energy_request": e["temperature"]},
-            "cost": cost + cost_a + cost_b + cost_e}
+            "given": about_now(now) | about_requests(agents), "cost": cost + cost_agents}
+
+
+def four_agents_with_discussion(now):
+    agents, cost_agents = ask_agents(now)
+    talk = ask_after_discussion(now, agents)
+    return {"setting": talk["answer"]["temperature"], **talk, "agents": agents,
+            "given": about_now(now) | about_requests(agents), "cost": talk["cost"] + cost_agents}
+
+
+def ask_after_discussion(now, agents, remove=()):
+    """The discussion and the decision, from the requests on."""
+    return discussion.decide(now, agents, schedules(now), outdoors(now), remove)
 
 
 def ask_coordinator(now, agents, remove=()):
@@ -74,5 +94,6 @@ def ask_single_model(now, remove=()):
 
 
 CONTROLLERS = {"thermostat": thermostat, "formula": use_formula,
-               "one model": one_model, "four agents": four_agents}
-USES_MODEL = ["one model", "four agents"]
+               "one model": one_model, "four agents": four_agents,
+               "four agents with discussion": four_agents_with_discussion}
+USES_MODEL = ["one model", "four agents", "four agents with discussion"]

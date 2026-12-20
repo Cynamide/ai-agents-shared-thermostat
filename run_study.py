@@ -1,7 +1,9 @@
-"""Run one phase of the study. The same code runs both phases.
+"""Run one phase of the study. The same code runs every phase.
 
     python run_study.py trial --paid   one day with the real model
     python run_study.py final --paid   the test periods, meant to run once
+    python run_study.py discussion_trial --paid   part two, one day
+    python run_study.py discussion --paid         part two, the test periods, once
 
 Every decision is saved to disk as soon as the house has carried it out. If the
 program stops, start it again: it replays the saved settings in the house without
@@ -18,7 +20,7 @@ from pathlib import Path
 
 import llm
 from checker import check
-from controllers import CONTROLLERS, USES_MODEL, ask_coordinator, ask_single_model
+from controllers import CONTROLLERS, USES_MODEL, ask_coordinator, ask_single_model, ask_after_discussion
 from coordinator import BALANCING
 from house import STEP_HOURS, House, stop
 from people import DAYS, PREFERRED, PREFERRED_CONTROL, is_comfortable
@@ -27,29 +29,40 @@ from reason_check import REPEATS, check_reason
 HERE = Path(__file__).parent
 CASES = {"main": PREFERRED, "control": PREFERRED_CONTROL}
 # start days: day 0 is a Tuesday. BOPTEST's test periods start on days 16 and 108.
+FIRST_FOUR = ["thermostat", "formula", "one model", "four agents"]
 PHASES = {
-    "trial": {"days": 1, "main": [56], "control": [56],
+    "trial": {"controllers": FIRST_FOUR, "days": 1, "main": [56], "control": [56],
               "repeats": {"main": 1, "control": 1}, "reason_checks": 0},
-    "final": {"days": 14, "main": [16, 108], "control": [16],
+    "final": {"controllers": FIRST_FOUR, "days": 14, "main": [16, 108], "control": [16],
               "repeats": {"main": 5, "control": 2}, "reason_checks": 60},
+    "discussion_trial": {"controllers": ["four agents with discussion"], "days": 1, "main": [56], "control": [],
+                      "repeats": {"main": 2}, "reason_checks": 2},
+    "discussion": {"controllers": ["four agents with discussion"], "days": 14, "main": [16, 108], "control": [],
+                "repeats": {"main": 5}, "reason_checks": 60},
 }
 WARMUP_DAYS = 7           # as in BOPTEST's own test periods
 SETTING_AT_START = 21.2   # what the built-in thermostat holds at midnight
 HOUSES_AT_ONCE = 4        # BOPTEST runs four at a time
 SAMPLE_SEED = 2026        # which decisions get a reason check, fixed beforehand
 ENOUGH_ANSWERS = 5        # usable answers needed out of REPEATS
-COST = {"four agents": 0.00025, "one model": 0.0001, "reason question": 0.0001}  # dollars, measured
+# dollars, measured in the trials
+COST = {"four agents": 0.00025, "one model": 0.0001, "four agents with discussion": 0.00056}
+COST_REASON_QUESTION = {"four agents": 0.0001, "one model": 0.0001, "four agents with discussion": 0.00027}
 
 
 def all_runs(phase):
     plan = PHASES[phase]
     return [{"case": case, "start_day": start_day, "controller": controller, "repeat": repeat}
-            for case in CASES for start_day in plan[case] for controller in CONTROLLERS
+            for case in CASES for start_day in plan[case] for controller in plan["controllers"]
             for repeat in range(plan["repeats"][case] if controller in USES_MODEL else 1)]
 
 
 def run_name(run):
     return f"{run['case']}_day{run['start_day']}_{run['controller'].replace(' ', '-')}_{run['repeat'] + 1}"
+
+
+def asks_model(phase):
+    return [c for c in PHASES[phase]["controllers"] if c in USES_MODEL]
 
 
 def read_lines(path):
@@ -130,14 +143,18 @@ class TooFewAnswers(Exception):
 
 
 def one_reason_check(decision, path):
-    now, four = decision["now"], decision["controller"] == "four agents"
+    now, controller = decision["now"], decision["controller"]
     reason = decision["answer"]["main_reason"]
 
     def ask_again(remove, times):
         def once(_):
             try:
-                answer, _ = (ask_coordinator(now, decision["agents"], remove) if four
-                             else ask_single_model(now, remove))
+                if controller == "one model":
+                    answer, _ = ask_single_model(now, remove)
+                elif controller == "four agents":
+                    answer, _ = ask_coordinator(now, decision["agents"], remove)
+                else:  # the others may have answered the one taken away, so talk again
+                    answer = ask_after_discussion(now, decision["agents"], remove)["answer"]
                 return answer["temperature"]
             except llm.UnusableAnswer:
                 return None
@@ -147,7 +164,7 @@ def one_reason_check(decision, path):
             raise TooFewAnswers(f"{len(settings)} of {times} usable without {list(remove)}")
         return settings
 
-    names = ("A_request", "B_request", "energy_request") if four else ("A_preference", "B_preference")
+    names = ("A_preference", "B_preference") if controller == "one model" else ("A_request", "B_request", "energy_request")
     try:
         result, settings = check_reason(reason, {n: decision["given"][n] for n in names}, ask_again)
     except TooFewAnswers as error:
@@ -163,7 +180,7 @@ def sample(folder, phase):
     The first 15 of each controller are also the explanations marked by hand.
     """
     chosen = []
-    for controller in USES_MODEL:
+    for controller in asks_model(phase):
         decisions = [d for run in all_runs(phase) if run["case"] == "main" and run["controller"] == controller
                      for d in read_lines(folder / f"{run_name(run)}.jsonl") if "answer" in d]
         random.Random(f"{SAMPLE_SEED} {controller}").shuffle(decisions)
@@ -176,12 +193,12 @@ def expected_cost(phase, folder):
     steps = PHASES[phase]["days"] * 24 // STEP_HOURS
     decisions = sum(COST[r["controller"]] * (steps - len(read_lines(folder / f"{run_name(r)}.jsonl")))
                     for r in all_runs(phase) if r["controller"] in USES_MODEL)
-    left = {c: PHASES[phase]["reason_checks"] for c in USES_MODEL}
+    left = {c: PHASES[phase]["reason_checks"] for c in asks_model(phase)}
     for done in read_lines(folder / "reason_checks.jsonl"):
         left[done["controller"]] -= 1
     # at most 7 questions with overlaps, 3 without
-    questions = REPEATS * (7 * left["four agents"] + 3 * left["one model"])
-    return 1.2 * (decisions + questions * COST["reason question"])
+    questions = sum(REPEATS * (3 if c == "one model" else 7) * n * COST_REASON_QUESTION[c] for c, n in left.items())
+    return 1.2 * (decisions + questions)
 
 
 def run_all(jobs, work, at_once, label):

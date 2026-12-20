@@ -16,6 +16,26 @@ def setting_problem(answer):
     return None
 
 
+def message_problem(answer):
+    """For an agent that takes part in the discussion."""
+    if not isinstance(answer, dict):
+        return "not a set of fields"
+    if not is_number(answer.get("could_accept")) or not 15 <= answer["could_accept"] <= 25:
+        return f"could accept is {answer.get('could_accept')!r}, not a number from 15 to 25"
+    if not isinstance(answer.get("message"), str) or not answer["message"].strip():
+        return "no message"
+    return None
+
+
+def reply_problem(answer):
+    """For an agent that accepts or objects to a suggestion."""
+    if not isinstance(answer, dict) or not isinstance(answer.get("accept"), bool):
+        return "does not accept or object"
+    if not isinstance(answer.get("reason"), str) or not answer["reason"].strip():
+        return "no reason"
+    return None
+
+
 def decision_problem(answer, reasons):
     """For the coordinator and the single model. `reasons` are the allowed ones."""
     problem = setting_problem(answer)
