@@ -3,3 +3,4 @@ spending.json
 __pycache__/
 .lock
 .open_houses
+scratch/

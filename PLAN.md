@@ -200,7 +200,7 @@ All made before any run on the test periods.
   fields and 8 times with free text, where it was mostly "do not know".
   Temperature predictions and comfort claims were about as accurate in both.
   Two unclear fields were reworded before that trial. The free text version is
-  kept in `free_text_agents.py` and is not part of the main comparison.
+  kept in `earlier_versions/free_text_agents.py` and is not part of the main comparison.
 - **18 December 2026:** added the simple guess "nothing changes". On the 40 trial
   decisions with fixed fields, the model was right about the room in 1 hour 33
   times and the guess 40 times; in 4 hours, 23 and 10 times; about comfort, 61
@@ -351,7 +351,7 @@ the coordinator answered twice, which could have helped by itself.
 - **How it is judged:** as settled above, against the four agents on the same measures.
   We also report how far each agent moves, how often all three end on the same setting
   and whether the coordinator then chooses it.
-- The earlier version is kept in `reply_round.py`, with its trial in `runs/replies_trial`.
+- The earlier version is kept in `earlier_versions/reply_round.py`, with its trial in `runs/replies_trial`.
 - **20 December 2026, one-day trial of the discussion** (day 56, two repeats, two reason
   checks): all 12 decisions usable, for $0.03. The three agents never ended on the same
   setting. Nothing was changed after the trial except the cost estimate.
@@ -361,14 +361,42 @@ the coordinator answered twice, which could have helped by itself.
 - **20 December 2026, the round finished:** 840 decisions, none failed, and 60 reason
   checks. The whole study has cost $2.14.
 - **Added after reading the messages, so not planned:** a count of how often an agent says
-  a setting below 23 C suits B (`false_range_claims.py`). The messages were found with word
+  a setting below 23 C suits B (`analysis/false_range_claims.py`). The messages were found with word
   searches and read by an AI assistant, so it is a lower limit.
 - **Also not planned:** a count of explanations that say B can tolerate a setting below
   23 C, and whether A's agent or the energy agent had said so first
-  (`tolerate_claims.py`). Nobody was told that B tolerates less than 23 C. The comparison
+  (`analysis/tolerate_claims.py`). Nobody was told that B tolerates less than 23 C. The comparison
   shows that the two go together, not that one causes the other.
 - **20 December 2026, the 15 explanations:** marked with the same rules as the first 30. An
   AI assistant made the first pass, and Arjit read and approved it. 9 contained a clearly
   false statement and 3 more only a close call that was settled as false, so 12 of 15.
-- **Also not planned:** a look at the decisions where only B was home (`only_b_home.py`),
+- **Also not planned:** a look at the decisions where only B was home (`analysis/only_b_home.py`),
   after Arjit asked why the agents seemed to prefer A while A was out.
+
+## A last test: saying what "fair" means
+
+Written on 20 December 2026, with all results above known and before any language model was
+asked anything in this test.
+
+**Why:** the coordinator was told to be "fair to both people", but never what fair means. B
+could have lost out because of that gap in our wording.
+
+- **The change:** one sentence is added to the coordinator's instructions: "Fair means that
+  whoever is further outside their comfortable range while at home should be as close to it
+  as possible." Everything else stays the same, also what the other agents are told.
+- **Runs:** the four agents, with and without talking, main case, January, 5 repeats each.
+  They are compared with the January runs above. No reason checks and no hand marking.
+- **Main measure:** how far the worse-off person is outside their range, averaged over every
+  hour that someone is home. January so far: four agents 1.95 C, with talking 2.46 C, the
+  formula 1.20 C. The best possible is 0.80 C.
+- **How it is judged, settled now:** the sentence "fixed most of it" if it closes at least half
+  of the distance to the formula (1.57 C or less for the four agents, 1.83 C or less with
+  talking). It "helped" if every new run is better than every old one, but by less than that.
+- **Also reported:** each person's discomfort, the average setting with both home and with only
+  B home, and how often the explanation says B can tolerate a setting below 23 C.
+- **The wording is not tuned.** A one-day trial outside the test periods only checks that the
+  answers are usable. Whatever comes out is reported, and the study then ends.
+- **20 December 2026, the test finished:** 840 decisions, and one gave no usable answer, so the
+  old setting stayed. The worse-off person went from 1.95 to 1.40 C for the four agents and from
+  2.46 to 1.75 C with talking. Both are within the limits above, so the sentence "fixed most of
+  it". The whole study has cost $2.50. The study ends here.
