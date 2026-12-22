@@ -6,8 +6,8 @@ are true, so I ran the agents in a simulated house and compared what they said w
 
 **In short:**
 
-- **The explanations were often not true.** The agents got simple facts right, but I read 45 of
-  their explanations closely, and 28 of them said something false.
+- **The explanations were often not true.** The AI got simple facts right, but I read 45
+  explanations closely, 15 from each AI version, and 28 of them said something false.
 - **The result was not balanced.** The agents said they were balancing both people, but B was left
   much further from comfort than A.
 - **Talking made it worse.** When I let the agents talk to each other first, B ended up even colder.
