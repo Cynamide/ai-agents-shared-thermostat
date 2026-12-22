@@ -231,7 +231,3 @@ for example `python -m pilot.run_study final --paid`. All my runs together cost 
 | [results/](results) | `results.json` and the two charts |
 | [tests/](tests) | Tests on made-up cases where the right answer is known |
 | [earlier_versions/](earlier_versions) | Versions I tried and replaced: free text messages between the agents, and one round of replies before the discussion |
-
-## Use of AI
-
-An AI assistant helped me write the code and the texts. I chose the question and the design with its help, and I read and approved every mark.
